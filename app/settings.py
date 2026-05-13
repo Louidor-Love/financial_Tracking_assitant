@@ -39,9 +39,9 @@ INSTALLED_APPS = [
     # Django Rest framework
     'rest_framework',
     # paquete para generar token
-    'rest_frame.authtoken',
+    'rest_framework.authtoken',
     #usuarios
-    'users'
+    'users',
     'django.contrib.staticfiles',
 ]
 
