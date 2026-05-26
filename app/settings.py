@@ -11,6 +11,8 @@ https://docs.djangoproject.com/en/4.2/ref/settings/
 """
 
 from pathlib import Path
+from dotenv import load_dotenv
+import os
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -19,8 +21,6 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/4.2/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-5oop2ua$)mx__kdc!xii&1!&)q14tvpvmvn6oij(8o70a8bude'
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -79,10 +79,31 @@ WSGI_APPLICATION = 'app.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/4.2/ref/settings/#databases
 
+load_dotenv('financial_assistant.env')
+name = os.getenv("NAME")
+user = os.getenv("USER")
+password = os.getenv("PASSWORD")
+host = os.getenv("HOST")
+port = os.getenv("PORT") 
+
+# SECURITY WARNING: keep the secret key used in production secret!
+SECRET_KEY = os.getenv("SECRET_KEY")
+
+
+
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'mssql',       # for sql server
+        'NAME': name,            # Use the environment variable for the database name
+        #'USER': user,           # Use the environment variable for the  username
+        #'PASSWORD': password,   # Use the environment variable for the password
+        'HOST': host,            # Use the environment variable for the host
+        'PORT': port,            # Change the port if necesary
+        'OPTIONS':  {
+            'driver': 'ODBC Driver 17 for SQL Server',
+            # if you use Windows Authentication
+            'trusted_connection': 'yes',   
+        }
     }
 }
 

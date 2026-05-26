@@ -1,0 +1,9 @@
+# Entornos virtuales
+venv
+venv/
+node_modules/
+node_modules
+financial_assistant.env
+financial_assistant.env/
+db.sqlite3
+mysql.cnf

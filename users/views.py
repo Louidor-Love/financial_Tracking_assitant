@@ -11,6 +11,8 @@ from django.shortcuts import get_object_or_404
 from .serializers import UserSerializer
 from django.contrib.auth.models import User
 import jwt  
+from app.settings import SECRET_KEY
+
 
 
 
@@ -21,26 +23,39 @@ import jwt
 
 
 class FinanceJWTAuthentication(BaseAuthentication):
+        
         def authenticate(self, request):
+            print("ENTRO AUTH")
 
             #sacar el token de cookie de chrome
             token = request.COOKIES.get("access_token")
+
+            print("el token es:")
+            print(token)
             if not token:
                 return None
             
             # decodificar el token recibido con jwt
             try:
-                payload = jwt.decode(token,settings.SECRET_KEY,algorithms = ["HS256"])
+                print("el secrte key es:")
+                print(SECRET_KEY)
+                payload = jwt.decode(token,SECRET_KEY,algorithms = ["HS256"])
+
+                print("el payload es:")
+                print(payload)
             except jwt.ExpiredSignatureError:
                 # token vencido
+                print("token vencido")
                 raise AuthenticationFailed("Token expired")
             except jwt.InvalidTokenError:
                 # token inválido/firma incorrecta
+                print("token inválido/firma incorrecta")
                 raise AuthenticationFailed("Invalid token")
             
             # sacar user_id
             try:
                 user_id = payload["user_id"]
+                print("f el user id es {user_id}")
                 # buscar usuario en Db
                 user = User.objects.get(pk = user_id)
             # usuario no encontrado
@@ -49,6 +64,17 @@ class FinanceJWTAuthentication(BaseAuthentication):
             
             return (user,token)
 
+
+class FinanceJWTAuthenticationPrueba(APIView):
+    """
+    para probar mi conexion
+    """
+    authentication_classes = [FinanceJWTAuthentication]
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+
+        return Response("conectado bien cabron")
 
            
             
