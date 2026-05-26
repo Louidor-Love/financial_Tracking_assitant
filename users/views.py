@@ -60,7 +60,7 @@ class FinanceJWTAuthentication(BaseAuthentication):
                 user = User.objects.get(pk = user_id)
             # usuario no encontrado
             except User.DoesNotExist:
-                return AuthenticationFailed("User not found")
+                raise AuthenticationFailed("User not found")
             
             return (user,token)
 
@@ -69,7 +69,9 @@ class FinanceJWTAuthenticationPrueba(APIView):
     """
     para probar mi conexion
     """
+    # recibe request -> valida token -> obtiene user -> construye request.user
     authentication_classes = [FinanceJWTAuthentication]
+    #averigua si request.user esta autehticado
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
