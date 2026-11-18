@@ -55,7 +55,7 @@ class FinanceJWTAuthentication(BaseAuthentication):
             # sacar user_id
             try:
                 user_id = payload["user_id"]
-                print("f el user id es {user_id}")
+                print(f"el user id es {user_id}")
                 # buscar usuario en Db
                 user = User.objects.get(pk = user_id)
             # usuario no encontrado
@@ -76,9 +76,10 @@ class FinanceJWTAuthenticationPrueba(APIView):
 
     def get(self, request):
 
+ 
         return Response("conectado bien cabron")
+    
 
-           
             
 
         

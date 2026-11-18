@@ -7,3 +7,25 @@ financial_assistant.env
 financial_assistant.env/
 db.sqlite3
 mysql.cnf
+
+# Entornos virtuales
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Variables de entorno (credenciales)
+.env
+.env.*
+
+# Django
+db.sqlite3
+staticfiles/
+media/
+
+# IDE
+.vscode/
+.idea/

@@ -40,6 +40,8 @@ INSTALLED_APPS = [
     'rest_framework',
     # paquete para generar token
     'rest_framework.authtoken',
+    # JWT Authentication
+    'rest_framework_simplejwt',
     #usuarios
     'users',
     'django.contrib.staticfiles',
@@ -93,16 +95,14 @@ SECRET_KEY = os.getenv("SECRET_KEY")
 
 DATABASES = {
     'default': {
-        'ENGINE': 'mssql',       # for sql server
+        'ENGINE': 'django.db.backends.mysql',        # for mysql
         'NAME': name,            # Use the environment variable for the database name
-        #'USER': user,           # Use the environment variable for the  username
-        #'PASSWORD': password,   # Use the environment variable for the password
+        'USER': user,           # Use the environment variable for the  username
+        'PASSWORD': password,   # Use the environment variable for the password
         'HOST': host,            # Use the environment variable for the host
         'PORT': port,            # Change the port if necesary
         'OPTIONS':  {
-            'driver': 'ODBC Driver 17 for SQL Server',
-            # if you use Windows Authentication
-            'trusted_connection': 'yes',   
+            'charset': 'utf8mb4',  
         }
     }
 }
