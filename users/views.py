@@ -29,6 +29,10 @@ class FinanceJWTAuthentication(BaseAuthentication):
 
             #sacar el token de cookie de chrome
             token = request.COOKIES.get("access_token")
+            #print("los requests")
+            #print(request.method)
+            #print("los cookies")
+            #print(dir(request.COOKIES))
 
             print("el token es:")
             print(token)
@@ -37,8 +41,8 @@ class FinanceJWTAuthentication(BaseAuthentication):
             
             # decodificar el token recibido con jwt
             try:
-                print("el secrte key es:")
-                print(SECRET_KEY)
+                #print("el secrte key es:")
+                #print(SECRET_KEY)
                 payload = jwt.decode(token,SECRET_KEY,algorithms = ["HS256"])
 
                 print("el payload es:")
@@ -58,6 +62,7 @@ class FinanceJWTAuthentication(BaseAuthentication):
                 print(f"el user id es {user_id}")
                 # buscar usuario en Db
                 user = User.objects.get(pk = user_id)
+                print("ususario encntrado")
             # usuario no encontrado
             except User.DoesNotExist:
                 raise AuthenticationFailed("User not found")
