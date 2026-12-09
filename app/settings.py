@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     # Django Rest framework
     'rest_framework',
+    'drf_spectacular',
     # paquete para generar token
     'rest_framework.authtoken',
     # JWT Authentication
@@ -46,6 +47,10 @@ INSTALLED_APPS = [
     'users',
     'django.contrib.staticfiles',
 ]
+
+REST_FRAMEWORK = {
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+}
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
