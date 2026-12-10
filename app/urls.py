@@ -30,5 +30,6 @@ urlpatterns = [
         name='swagger-ui',
     ),
     path('', include('users.urls')),
+    path('', include('chat.urls')),
     path("api-auth/", include("rest_framework.urls")),
 ]

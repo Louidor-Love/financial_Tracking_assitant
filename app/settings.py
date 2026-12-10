@@ -45,6 +45,8 @@ INSTALLED_APPS = [
     'rest_framework_simplejwt',
     #usuarios
     'users',
+    #chat
+    'chat',
     'django.contrib.staticfiles',
 ]
 
