@@ -13,7 +13,8 @@ from django.shortcuts import get_object_or_404
 from .serializers import ProductSerializer,ExpensesSerializer, DetailExpensesSerializer
 from .models import Product, Expenses, Detail_Expenses
 import jwt  
-from app.settings import SECRET_KEY
+from .services import create_document
+
 
 
 
@@ -22,15 +23,32 @@ from app.settings import SECRET_KEY
 
 # Create your views here.
 
-
-
 class ChatViewSet(viewsets.ModelViewSet):
 
-    queryset = Product.objects.all()
+
     serializer_class = ProductSerializer
     # recibe request -> valida token -> obtiene user -> construye request.user
     authentication_classes = [FinanceJWTAuthentication]
     #averigua si request.user esta autehticado
     permission_classes = [IsAuthenticated]
+
+    def get_queryset(self):
+        user = self.request.user
+        return Product.objects.filter(user = user)
+
+    def list(self, request, *args, **kwargs):
+        queryset = self.get_queryset()
+
+        #data load
+        documents = create_document(queryset)
+
+        print("Cantidad de documentos:", len(documents))
+
+        if documents:
+            print("Primer documento:", documents[0].page_content)
+            print("Metadata:", documents[0].metadata)
+
+        return super().list(request, *args, **kwargs)    
+
 
         
