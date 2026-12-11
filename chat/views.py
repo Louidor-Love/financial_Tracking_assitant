@@ -24,6 +24,7 @@ from .services import create_document
 # Create your views here.
 
 class ChatViewSet(viewsets.ModelViewSet):
+    http_method_names = ['get', 'post']
 
 
     serializer_class = ProductSerializer
@@ -32,9 +33,15 @@ class ChatViewSet(viewsets.ModelViewSet):
     #averigua si request.user esta autehticado
     permission_classes = [IsAuthenticated]
 
+    queryset = Product.objects.all()
+
     def get_queryset(self):
         user = self.request.user
-        return Product.objects.filter(user = user)
+        queryset = Product.objects.filter(user = user)
+
+        return queryset
+    
+    
 
     def list(self, request, *args, **kwargs):
         queryset = self.get_queryset()
