@@ -1,6 +1,7 @@
 from rest_framework import generics
 from rest_framework.decorators import api_view, authentication_classes, permission_classes
 from rest_framework.permissions import IsAuthenticated,  IsAdminUser
+from users.views import FinanceJWTAuthentication
 from rest_framework.exceptions import AuthenticationFailed
 from rest_framework.authentication import TokenAuthentication, SessionAuthentication, BasicAuthentication, BaseAuthentication
 from rest_framework.response import Response
@@ -27,6 +28,9 @@ class ChatViewSet(viewsets.ModelViewSet):
 
     queryset = Product.objects.all()
     serializer_class = ProductSerializer
-    permission_classes = [permissions.IsAuthenticated]
+    # recibe request -> valida token -> obtiene user -> construye request.user
+    authentication_classes = [FinanceJWTAuthentication]
+    #averigua si request.user esta autehticado
+    permission_classes = [IsAuthenticated]
 
         
